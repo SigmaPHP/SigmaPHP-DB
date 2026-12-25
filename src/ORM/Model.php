@@ -4,10 +4,10 @@ namespace SigmaPHP\DB\ORM;
 
 use SigmaPHP\DB\Traits\SoftDelete;
 use SigmaPHP\DB\Traits\DbOperations;
-use Doctrine\Inflector\InflectorFactory;
 use SigmaPHP\DB\QueryBuilders\QueryBuilder;
 use SigmaPHP\DB\Exceptions\NotFoundException;
 use SigmaPHP\DB\Interfaces\ORM\ModelInterface;
+use Stringer\Stringer;
 
 /**
  * Model Class
@@ -200,10 +200,7 @@ class Model implements ModelInterface
             (-1 * (strlen($className) - strrpos($className, '\\')))
         );
 
-        $inflector = InflectorFactory::create()->build();
-        return $inflector->pluralize($inflector->tableize(
-            str_replace('\\', '', $tableName)
-        ));
+        return (new Stringer())->tableize(str_replace('\\', '', $tableName));
     }
 
     /**

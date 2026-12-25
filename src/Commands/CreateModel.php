@@ -6,7 +6,7 @@ use SigmaPHP\DB\Commands\DbCommand;
 use SigmaPHP\DB\Commands\CreateMigration;
 use SigmaPHP\Console\DataType;
 use SigmaPHP\Console\Option;
-use Doctrine\Inflector\InflectorFactory;
+use Stringer\Stringer;
 
 /**
  * Create Model Command.
@@ -88,8 +88,7 @@ class CreateModel extends DbCommand
 
         // handle migration creation
         if ($this->hasOption('with-migration')) {
-            $inflector = InflectorFactory::create()->build();
-            $migrationFileName = $inflector->pluralize($fileName);
+            $migrationFileName = (new Stringer())->pluralize($fileName);
 
             $createMigrationCommand = new CreateMigration($this->options);
 

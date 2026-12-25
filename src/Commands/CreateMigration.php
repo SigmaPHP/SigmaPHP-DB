@@ -4,7 +4,7 @@ namespace SigmaPHP\DB\Commands;
 
 use SigmaPHP\DB\Commands\DbCommand;
 use SigmaPHP\Console\DataType;
-use Doctrine\Inflector\InflectorFactory;
+use Stringer\Stringer;
 
 /**
  * Create Migration Command.
@@ -38,7 +38,7 @@ class CreateMigration extends DbCommand
         $this->readConfigs();
 
         $fileName = $this->getArgument('name');
-        $inflector = InflectorFactory::create()->build();
+        $stringer = new Stringer();
 
         $migrationFilesPath = $this->getAbsolutePath(
             $this->configs['path_to_migrations']
@@ -61,11 +61,9 @@ class CreateMigration extends DbCommand
         // prepare content
         switch ($fileName) {
             case (bool) preg_match('/Create[a-zA-Z]*Table/', $fileName):
-                $tableName = $inflector->pluralize(
-                    $inflector->tableize(
-                        preg_replace(
-                            ['/Create/', '/Table/'], '', $fileName
-                        )
+                $tableName = $stringer->tableize(
+                    preg_replace(
+                        ['/Create/', '/Table/'], '', $fileName
                     )
                 );
 
@@ -86,11 +84,9 @@ class CreateMigration extends DbCommand
                 // we use this small hack to get the column and table names :)
                 $migrationFileNameParts = explode('To', $fileName);
 
-                $tableName = $inflector->pluralize(
-                    $inflector->tableize(
-                        preg_replace(
-                            ['/Table/'], '', $migrationFileNameParts[1]
-                        )
+                $tableName = $stringer->tableize(
+                    preg_replace(
+                        ['/Table/'], '', $migrationFileNameParts[1]
                     )
                 );
 
